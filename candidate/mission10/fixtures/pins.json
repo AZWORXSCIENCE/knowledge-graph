@@ -1,0 +1,114 @@
+[
+  {
+    "repository": "mathematics",
+    "revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "6cdc9d62a1bafbc9da4c523049b3ce2085cb5c1e",
+    "own_count": 6
+  },
+  {
+    "repository": "physics",
+    "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "2b926bea6a77a76e1fde068ec9220e9e8015be48",
+    "own_count": 6
+  },
+  {
+    "repository": "chemistry",
+    "revision": "f04e72003e840a1c5ade7339a79e49d3ab72ea14",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "7ce0f1775c8d76f8264491b88794066f7e5ae87f",
+    "own_count": 6
+  },
+  {
+    "repository": "biology",
+    "revision": "324f6864e1874d84152cbc47aa71ef1b93bb06fe",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "2a3f4aafd36814ae8e554444fdc481502eeb54fc",
+    "own_count": 6
+  },
+  {
+    "repository": "statistics",
+    "revision": "78d02c1fcfda9b41e57b4316f8ad4b784c66beee",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "32e01838df7de68bfc7cfde04de027d736d8f7d5",
+    "own_count": 6
+  },
+  {
+    "repository": "computer-science",
+    "revision": "4ccab318e8f1aa281124582bb27f1234d8101981",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "9cb373e1373b6e1c5544154abef2512200d84c36",
+    "own_count": 6
+  },
+  {
+    "repository": "astronomy",
+    "revision": "0dcd0f8690d05176687e06bec50c15ec28a5fcd0",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "ff5eaeb7265def1e81e8d8ac27b80cb2da5e1d06",
+    "own_count": 6
+  },
+  {
+    "repository": "earth-science",
+    "revision": "b5402277a5d3b3c78944edef58f9884f9eeb8dfa",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "f70209679a2b2280f61eb755803323f095ab70a4",
+    "own_count": 6
+  },
+  {
+    "repository": "artificial-intelligence",
+    "revision": "3d175dd286f0e83ee4102cf260f235e426e4dad4",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "be933e222e5fde93e2ba17e9da899913d307d467",
+    "own_count": 6
+  },
+  {
+    "repository": "robotics",
+    "revision": "0a743fa32c700e8148338225b2bcb9d3cd883450",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "be6fcc8242c98c296918c72b781f7c44582a9d41",
+    "own_count": 6
+  },
+  {
+    "repository": "quantum",
+    "revision": "78cb003a07cd86942a5d51c21a0616e503cbde4e",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "6c869d6c168108f0d6efece05adf26933cf962eb",
+    "own_count": 6
+  },
+  {
+    "repository": "engineering",
+    "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "e361ea27ce8f8258104676fdd4bdd0f5193c80f4",
+    "own_count": 6
+  },
+  {
+    "repository": "energy",
+    "revision": "3ede707d434ad20d07630f216fbe8759fc2d67ea",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "c416e128dc0743c3c0ba8295b627e705e9f6c7be",
+    "own_count": 6
+  },
+  {
+    "repository": "materials-science",
+    "revision": "e95b55fdc66d2a3550cbf5dea9708a16f4f39f82",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "3f06ea8aa21305ca114592f06fe5caee84e14c5b",
+    "own_count": 6
+  },
+  {
+    "repository": "neuroscience",
+    "revision": "105da8cba5044668e37fbd29810fc41e741f5dea",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "bcd0e1b7a2adc75cf409b2a0ab070ecba2e9ee81",
+    "own_count": 6
+  },
+  {
+    "repository": "aerospace",
+    "revision": "1542bc4e88367606040e4dc58e2f0adeffa6b4fc",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "f71b54e479042f531107d6922c3cd8c41d9bc3cc",
+    "own_count": 6
+  }
+]

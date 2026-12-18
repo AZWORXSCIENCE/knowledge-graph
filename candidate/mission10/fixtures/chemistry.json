@@ -1,0 +1,111 @@
+{
+  "schema_note": "Dependency graph for AZWORXSCIENCE Mission 07 — Chemistry (preliminary L0 research draft). Preserves existing Mathematics and Physics concept IDs unchanged.",
+  "date_verified": "2026-12-17",
+  "graph_properties": {
+    "total_nodes": 9,
+    "external_prerequisite_nodes": 3,
+    "chemistry_nodes": 6,
+    "directed_edges": 11,
+    "is_acyclic_dag": true,
+    "cycle_check_method": "Kahn topological sort verified locally in Python",
+    "topological_learning_sequence": [
+      "math.algebra.linear-equations",
+      "math.functions.linear-functions",
+      "physics.measurement.si-units",
+      "chemistry.fundamentals.atomic-structure",
+      "chemistry.fundamentals.periodic-trends",
+      "chemistry.fundamentals.chemical-bonding",
+      "chemistry.fundamentals.formulas-equations",
+      "chemistry.quantitative.stoichiometry",
+      "chemistry.quantitative.solution-concentration"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "physics.measurement.si-units",
+      "domain": "physics",
+      "role": "preserved_external_prerequisite",
+      "schema_record_modified": false
+    },
+    {
+      "id": "math.algebra.linear-equations",
+      "domain": "mathematics",
+      "role": "preserved_external_prerequisite",
+      "schema_record_modified": false
+    },
+    {
+      "id": "math.functions.linear-functions",
+      "domain": "mathematics",
+      "role": "preserved_external_prerequisite",
+      "schema_record_modified": false
+    },
+    {
+      "id": "chemistry.fundamentals.atomic-structure",
+      "domain": "chemistry",
+      "version": "0.1.0",
+      "validation_level": "L0",
+      "prerequisites": ["physics.measurement.si-units"]
+    },
+    {
+      "id": "chemistry.fundamentals.periodic-trends",
+      "domain": "chemistry",
+      "version": "0.1.0",
+      "validation_level": "L0",
+      "prerequisites": ["chemistry.fundamentals.atomic-structure"]
+    },
+    {
+      "id": "chemistry.fundamentals.chemical-bonding",
+      "domain": "chemistry",
+      "version": "0.1.0",
+      "validation_level": "L0",
+      "prerequisites": [
+        "chemistry.fundamentals.atomic-structure",
+        "chemistry.fundamentals.periodic-trends"
+      ]
+    },
+    {
+      "id": "chemistry.fundamentals.formulas-equations",
+      "domain": "chemistry",
+      "version": "0.1.0",
+      "validation_level": "L0",
+      "prerequisites": [
+        "chemistry.fundamentals.atomic-structure",
+        "chemistry.fundamentals.chemical-bonding"
+      ]
+    },
+    {
+      "id": "chemistry.quantitative.stoichiometry",
+      "domain": "chemistry",
+      "version": "0.1.0",
+      "validation_level": "L0",
+      "prerequisites": [
+        "chemistry.fundamentals.formulas-equations",
+        "physics.measurement.si-units",
+        "math.algebra.linear-equations"
+      ]
+    },
+    {
+      "id": "chemistry.quantitative.solution-concentration",
+      "domain": "chemistry",
+      "version": "0.1.0",
+      "validation_level": "L0",
+      "prerequisites": [
+        "chemistry.quantitative.stoichiometry",
+        "math.functions.linear-functions"
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "physics.measurement.si-units", "to": "chemistry.fundamentals.atomic-structure", "shared_link": "SI units (kg, C, m, J), unified atomic mass unit u, dimensional analysis" },
+    { "from": "chemistry.fundamentals.atomic-structure", "to": "chemistry.fundamentals.periodic-trends", "shared_link": "Atomic number Z, shells/subshells, valence electron configurations" },
+    { "from": "chemistry.fundamentals.atomic-structure", "to": "chemistry.fundamentals.chemical-bonding", "shared_link": "Valence electrons, orbitals, atomic charges, ions" },
+    { "from": "chemistry.fundamentals.periodic-trends", "to": "chemistry.fundamentals.chemical-bonding", "shared_link": "Electronegativity, ionization energy, electron affinity, atomic/ionic radii" },
+    { "from": "chemistry.fundamentals.atomic-structure", "to": "chemistry.fundamentals.formulas-equations", "shared_link": "Element symbols, relative atomic mass, conservation of nuclei/atoms" },
+    { "from": "chemistry.fundamentals.chemical-bonding", "to": "chemistry.fundamentals.formulas-equations", "shared_link": "Distinction between discrete molecular formulas and extended ionic/network empirical formulas" },
+    { "from": "chemistry.fundamentals.formulas-equations", "to": "chemistry.quantitative.stoichiometry", "shared_link": "Balanced stoichiometric coefficients, element and molar mass conservation" },
+    { "from": "physics.measurement.si-units", "to": "chemistry.quantitative.stoichiometry", "shared_link": "BIPM 2019 SI base unit mol, exact Avogadro constant N_A, quantity calculus" },
+    { "from": "math.algebra.linear-equations", "to": "chemistry.quantitative.stoichiometry", "shared_link": "Linear proportionality n_i = n_{i,0} + nu_i * xi and proportional mole ratios" },
+    { "from": "chemistry.quantitative.stoichiometry", "to": "chemistry.quantitative.solution-concentration", "shared_link": "Amount of substance n, molar mass M, mass-mole interconversions" },
+    { "from": "math.functions.linear-functions", "to": "chemistry.quantitative.solution-concentration", "shared_link": "Linear and rational functional scaling between concentration variables (c_B, b_B, w_B, x_B)" }
+  ]
+}

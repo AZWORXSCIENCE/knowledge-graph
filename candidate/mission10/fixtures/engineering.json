@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.2.0",
+  "domain": "engineering",
+  "repository": "AZWORXSCIENCE/engineering",
+  "canonical_inventory_source": "https://github.com/AZWORXSCIENCE/science/blob/main/proposals/mission-08-inventory.json",
+  "edge_direction": "prerequisite -> dependent",
+  "internal_concepts": [
+    {
+      "id": "engineering.fundamentals.statics",
+      "title": "Statics",
+      "directory": "concepts/statics/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "physics.mechanics.newtons-second-law",
+        "math.geometry.vectors-2d"
+      ]
+    },
+    {
+      "id": "engineering.fundamentals.dynamics",
+      "title": "Dynamics",
+      "directory": "concepts/dynamics/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "physics.mechanics.newtons-second-law",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    {
+      "id": "engineering.fundamentals.stress-strain",
+      "title": "Stress and Strain",
+      "directory": "concepts/stress-strain/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "engineering.fundamentals.statics",
+        "physics.measurement.si-units"
+      ]
+    },
+    {
+      "id": "engineering.fundamentals.thermodynamics",
+      "title": "Thermodynamics",
+      "directory": "concepts/thermodynamics/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "physics.mechanics.energy-conservation",
+        "physics.measurement.si-units"
+      ]
+    },
+    {
+      "id": "engineering.fundamentals.system-modeling",
+      "title": "System Modeling",
+      "directory": "concepts/system-modeling/",
+      "level": "intermediate",
+      "version": "0.1.0",
+      "prerequisites": [
+        "engineering.fundamentals.dynamics",
+        "math.functions.linear-functions"
+      ]
+    },
+    {
+      "id": "engineering.fundamentals.optimization",
+      "title": "Engineering Optimization",
+      "directory": "concepts/optimization/",
+      "level": "intermediate",
+      "version": "0.1.0",
+      "prerequisites": [
+        "engineering.fundamentals.system-modeling",
+        "math.calculus.derivative-intro"
+      ]
+    }
+  ],
+  "external_prerequisites": [
+    {
+      "id": "physics.mechanics.newtons-second-law",
+      "domain": "physics",
+      "status": "external_reference_only"
+    },
+    {
+      "id": "physics.mechanics.energy-conservation",
+      "domain": "physics",
+      "status": "external_reference_only"
+    },
+    {
+      "id": "physics.measurement.si-units",
+      "domain": "physics",
+      "status": "external_reference_only"
+    },
+    {
+      "id": "math.geometry.vectors-2d",
+      "domain": "mathematics",
+      "status": "external_reference_only"
+    },
+    {
+      "id": "math.functions.linear-functions",
+      "domain": "mathematics",
+      "status": "external_reference_only"
+    },
+    {
+      "id": "math.calculus.derivative-intro",
+      "domain": "mathematics",
+      "status": "external_reference_only"
+    }
+  ],
+  "directed_edges": [
+    {"from": "physics.mechanics.newtons-second-law", "to": "engineering.fundamentals.statics"},
+    {"from": "math.geometry.vectors-2d", "to": "engineering.fundamentals.statics"},
+    {"from": "physics.mechanics.newtons-second-law", "to": "engineering.fundamentals.dynamics"},
+    {"from": "physics.mechanics.energy-conservation", "to": "engineering.fundamentals.dynamics"},
+    {"from": "engineering.fundamentals.statics", "to": "engineering.fundamentals.stress-strain"},
+    {"from": "physics.measurement.si-units", "to": "engineering.fundamentals.stress-strain"},
+    {"from": "physics.mechanics.energy-conservation", "to": "engineering.fundamentals.thermodynamics"},
+    {"from": "physics.measurement.si-units", "to": "engineering.fundamentals.thermodynamics"},
+    {"from": "engineering.fundamentals.dynamics", "to": "engineering.fundamentals.system-modeling"},
+    {"from": "math.functions.linear-functions", "to": "engineering.fundamentals.system-modeling"},
+    {"from": "engineering.fundamentals.system-modeling", "to": "engineering.fundamentals.optimization"},
+    {"from": "math.calculus.derivative-intro", "to": "engineering.fundamentals.optimization"}
+  ],
+  "graph_audit": {
+    "duplicate_ids": 0,
+    "duplicate_edges": 0,
+    "missing_known_prerequisites": 0,
+    "dependency_cycles": 0,
+    "incorrect_directory_mappings": 0,
+    "audit_status": "PASS (prototype graph check via Kahn topological sort)"
+  },
+  "potential_prerequisite_gaps_addressed_locally": [
+    {
+      "dependent_concept": "engineering.fundamentals.statics",
+      "local_background_topic": "2D vector cross-product determinant and right-hand moment sign convention",
+      "handling": "Explained locally in theory.md and derivation.md without adding unapproved prerequisite IDs"
+    },
+    {
+      "dependent_concept": "engineering.fundamentals.dynamics",
+      "local_background_topic": "Elementary definite integration of constant acceleration and radians",
+      "handling": "Explained locally in derivation.md without adding unapproved prerequisite IDs"
+    },
+    {
+      "dependent_concept": "engineering.fundamentals.thermodynamics",
+      "local_background_topic": "Natural logarithms for constant-specific-heat entropy change",
+      "handling": "Explained locally in derivation.md and learn.id.md without adding unapproved prerequisite IDs"
+    },
+    {
+      "dependent_concept": "engineering.fundamentals.system-modeling",
+      "local_background_topic": "Elementary first-order ODE integrating factor and exponential decay e^(-t/tau)",
+      "handling": "Introduced locally in theory.md and derivation.md without adding unapproved prerequisite IDs"
+    },
+    {
+      "dependent_concept": "engineering.fundamentals.optimization",
+      "local_background_topic": "Second-derivative convexity test and discrete Pareto dominance",
+      "handling": "Introduced locally in theory.md and derivation.md without adding unapproved prerequisite IDs"
+    }
+  ]
+}

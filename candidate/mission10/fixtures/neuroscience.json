@@ -1,0 +1,117 @@
+{
+  "domain": "neuroscience",
+  "schema_version": "1.2.0",
+  "inventory_source": "https://github.com/AZWORXSCIENCE/science/blob/main/proposals/mission-08-inventory.json",
+  "core_schema_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "concepts": [
+    {
+      "id": "neuroscience.fundamentals.neuron-structure",
+      "directory": "concepts/neuron-structure/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "biology.cell.cell-structure"
+      ]
+    },
+    {
+      "id": "neuroscience.fundamentals.membrane-potential",
+      "directory": "concepts/membrane-potential/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "neuroscience.fundamentals.neuron-structure",
+        "biology.cell.membrane-transport"
+      ]
+    },
+    {
+      "id": "neuroscience.fundamentals.synapses",
+      "directory": "concepts/synapses/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "neuroscience.fundamentals.neuron-structure",
+        "neuroscience.fundamentals.membrane-potential"
+      ]
+    },
+    {
+      "id": "neuroscience.fundamentals.neural-signaling",
+      "directory": "concepts/neural-signaling/",
+      "level": "intermediate",
+      "version": "0.1.0",
+      "prerequisites": [
+        "neuroscience.fundamentals.membrane-potential",
+        "neuroscience.fundamentals.synapses"
+      ]
+    },
+    {
+      "id": "neuroscience.fundamentals.neural-networks",
+      "directory": "concepts/neural-networks/",
+      "level": "intermediate",
+      "version": "0.1.0",
+      "prerequisites": [
+        "neuroscience.fundamentals.neural-signaling"
+      ]
+    },
+    {
+      "id": "neuroscience.fundamentals.neuroplasticity",
+      "directory": "concepts/neuroplasticity/",
+      "level": "intermediate",
+      "version": "0.1.0",
+      "prerequisites": [
+        "neuroscience.fundamentals.neural-networks",
+        "neuroscience.fundamentals.synapses"
+      ]
+    }
+  ],
+  "external_prerequisites": [
+    {
+      "id": "biology.cell.cell-structure",
+      "repository": "biology",
+      "reference_only": true
+    },
+    {
+      "id": "biology.cell.membrane-transport",
+      "repository": "biology",
+      "reference_only": true
+    }
+  ],
+  "directed_edges": [
+    {"from": "biology.cell.cell-structure", "to": "neuroscience.fundamentals.neuron-structure", "edge_type": "external_to_internal"},
+    {"from": "neuroscience.fundamentals.neuron-structure", "to": "neuroscience.fundamentals.membrane-potential", "edge_type": "internal"},
+    {"from": "biology.cell.membrane-transport", "to": "neuroscience.fundamentals.membrane-potential", "edge_type": "external_to_internal"},
+    {"from": "neuroscience.fundamentals.neuron-structure", "to": "neuroscience.fundamentals.synapses", "edge_type": "internal"},
+    {"from": "neuroscience.fundamentals.membrane-potential", "to": "neuroscience.fundamentals.synapses", "edge_type": "internal"},
+    {"from": "neuroscience.fundamentals.membrane-potential", "to": "neuroscience.fundamentals.neural-signaling", "edge_type": "internal"},
+    {"from": "neuroscience.fundamentals.synapses", "to": "neuroscience.fundamentals.neural-signaling", "edge_type": "internal"},
+    {"from": "neuroscience.fundamentals.neural-signaling", "to": "neuroscience.fundamentals.neural-networks", "edge_type": "internal"},
+    {"from": "neuroscience.fundamentals.neural-networks", "to": "neuroscience.fundamentals.neuroplasticity", "edge_type": "internal"},
+    {"from": "neuroscience.fundamentals.synapses", "to": "neuroscience.fundamentals.neuroplasticity", "edge_type": "internal"}
+  ],
+  "integrity_checks": {
+    "status": "PASS_SANDBOX_PROTOTYPE",
+    "internal_concept_count": 6,
+    "external_prerequisite_count": 2,
+    "directed_edge_count": 10,
+    "duplicate_concept_ids": 0,
+    "duplicate_dependency_edges": 0,
+    "missing_known_prerequisites": 0,
+    "dependency_cycles": 0,
+    "directory_mapping_errors": 0,
+    "topological_order": [
+      "biology.cell.cell-structure",
+      "biology.cell.membrane-transport",
+      "neuroscience.fundamentals.neuron-structure",
+      "neuroscience.fundamentals.membrane-potential",
+      "neuroscience.fundamentals.synapses",
+      "neuroscience.fundamentals.neural-signaling",
+      "neuroscience.fundamentals.neural-networks",
+      "neuroscience.fundamentals.neuroplasticity"
+    ]
+  },
+  "locally_introduced_background_gaps": [
+    {"discipline": "chemistry", "topics": ["ions and valence", "chemical potential and concentration gradients", "dilute electrolyte approximation"], "introduced_locally_in": ["neuroscience.fundamentals.membrane-potential", "neuroscience.fundamentals.synapses"]},
+    {"discipline": "physics", "topics": ["electric potential sign conventions", "parallel-plate capacitance Q=CV", "RC time constant and steady-state cable length constant"], "introduced_locally_in": ["neuroscience.fundamentals.membrane-potential", "neuroscience.fundamentals.neural-signaling"]},
+    {"discipline": "mathematics", "topics": ["natural logarithms", "linear weighted sums", "geometric series and difference equations", "directed graph adjacency matrices and DFS cycles", "first-order Taylor expansion"], "introduced_locally_in": ["neuroscience.fundamentals.membrane-potential", "neuroscience.fundamentals.synapses", "neuroscience.fundamentals.neural-signaling", "neuroscience.fundamentals.neural-networks", "neuroscience.fundamentals.neuroplasticity"]},
+    {"discipline": "statistics", "topics": ["binomial expectation m=Np_r", "stochastic biological variability/noise"], "introduced_locally_in": ["neuroscience.fundamentals.synapses", "neuroscience.fundamentals.neural-signaling"]}
+  ]
+}

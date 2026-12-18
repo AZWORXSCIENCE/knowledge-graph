@@ -1,0 +1,106 @@
+{
+  "scope": "physics",
+  "nodes": [
+    {
+      "id": "physics.measurement.si-units",
+      "version": "0.1.0",
+      "path": "concepts/si-units/concept.json",
+      "prerequisites": [
+        "math.algebra.linear-equations"
+      ]
+    },
+    {
+      "id": "physics.mechanics.uniform-motion",
+      "version": "0.1.0",
+      "path": "concepts/uniform-motion/concept.json",
+      "prerequisites": [
+        "physics.measurement.si-units",
+        "math.functions.linear-functions",
+        "math.geometry.vectors-2d"
+      ]
+    },
+    {
+      "id": "physics.mechanics.constant-acceleration",
+      "version": "0.1.0",
+      "path": "concepts/constant-acceleration/concept.json",
+      "prerequisites": [
+        "physics.mechanics.uniform-motion",
+        "math.calculus.derivative-intro",
+        "math.trigonometry.right-triangles"
+      ]
+    },
+    {
+      "id": "physics.mechanics.newtons-second-law",
+      "version": "0.1.0",
+      "path": "concepts/newtons-second-law/concept.json",
+      "prerequisites": [
+        "physics.mechanics.constant-acceleration",
+        "math.geometry.vectors-2d",
+        "math.trigonometry.right-triangles"
+      ]
+    },
+    {
+      "id": "physics.mechanics.energy-conservation",
+      "version": "0.1.0",
+      "path": "concepts/energy-conservation/concept.json",
+      "prerequisites": [
+        "physics.mechanics.newtons-second-law",
+        "math.geometry.vectors-2d",
+        "math.calculus.derivative-intro"
+      ]
+    },
+    {
+      "id": "physics.oscillations.simple-pendulum",
+      "version": "0.1.0",
+      "path": "concepts/simple-pendulum/concept.json",
+      "prerequisites": [
+        "physics.mechanics.newtons-second-law",
+        "physics.mechanics.energy-conservation",
+        "math.trigonometry.right-triangles",
+        "math.calculus.derivative-intro"
+      ]
+    }
+  ],
+  "external_dependencies": [
+    {
+      "id": "math.algebra.linear-equations",
+      "version": "0.1.0",
+      "repository": "AZWORXSCIENCE/mathematics",
+      "revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "path": "concepts/linear-equations/concept.json",
+      "blob_sha": "302e51a9efd37bde5a03a3d6413f55a67bccbed0"
+    },
+    {
+      "id": "math.calculus.derivative-intro",
+      "version": "0.1.0",
+      "repository": "AZWORXSCIENCE/mathematics",
+      "revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "path": "concepts/derivative-intro/concept.json",
+      "blob_sha": "f1f433f68cc9cda2bf761b5dd145db5a78a67544"
+    },
+    {
+      "id": "math.functions.linear-functions",
+      "version": "0.1.0",
+      "repository": "AZWORXSCIENCE/mathematics",
+      "revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "path": "concepts/linear-functions/concept.json",
+      "blob_sha": "fa159b26faf7e9e41f5ed8994c8387a9271f5b92"
+    },
+    {
+      "id": "math.geometry.vectors-2d",
+      "version": "0.1.0",
+      "repository": "AZWORXSCIENCE/mathematics",
+      "revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "path": "concepts/vectors-2d/concept.json",
+      "blob_sha": "642d863e7e447617e26fbb9da1e676a4147e5b1e"
+    },
+    {
+      "id": "math.trigonometry.right-triangles",
+      "version": "0.1.0",
+      "repository": "AZWORXSCIENCE/mathematics",
+      "revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "path": "concepts/right-triangles/concept.json",
+      "blob_sha": "cae48be2788949829f344b40d2a76d2a9e5ce362"
+    }
+  ]
+}
