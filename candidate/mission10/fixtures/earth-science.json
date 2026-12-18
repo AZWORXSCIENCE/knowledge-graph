@@ -1,0 +1,164 @@
+{
+  "schema_note": "Interdisciplinary directed acyclic dependency graph (DAG) for Mission 07 Earth Science",
+  "domain": "earth-science",
+  "dag_verification": {
+    "node_count": 12,
+    "earth_science_nodes": 6,
+    "external_prerequisite_nodes": 6,
+    "edge_count": 15,
+    "is_acyclic": true,
+    "verification_method": "Kahn topological sort executed in Python 3.11.8 on 2026-12-17"
+  },
+  "recommended_learning_sequence": [
+    "physics.measurement.si-units",
+    "astronomy.planetary.solar-system",
+    "chemistry.fundamentals.chemical-bonding",
+    "physics.mechanics.energy-conservation",
+    "statistics.descriptive.summary",
+    "chemistry.quantitative.solution-concentration",
+    "earth-science.geology.earth-structure",
+    "earth-science.geology.minerals-rocks",
+    "earth-science.atmosphere.weather-climate",
+    "earth-science.geology.plate-tectonics",
+    "earth-science.geology.geologic-processes",
+    "earth-science.hydrology.earth-systems"
+  ],
+  "nodes": [
+    {
+      "id": "physics.measurement.si-units",
+      "domain": "physics",
+      "repository": "https://github.com/AZWORXSCIENCE/physics",
+      "integration_status": "committed_L0_draft_unreleased",
+      "role": "external_prerequisite"
+    },
+    {
+      "id": "physics.mechanics.energy-conservation",
+      "domain": "physics",
+      "repository": "https://github.com/AZWORXSCIENCE/physics",
+      "integration_status": "committed_L0_draft_unreleased",
+      "role": "external_prerequisite"
+    },
+    {
+      "id": "astronomy.planetary.solar-system",
+      "domain": "astronomy",
+      "repository": "https://github.com/AZWORXSCIENCE/astronomy",
+      "integration_status": "pending_integration_repository_reserved",
+      "role": "external_prerequisite"
+    },
+    {
+      "id": "chemistry.fundamentals.chemical-bonding",
+      "domain": "chemistry",
+      "repository": "https://github.com/AZWORXSCIENCE/chemistry",
+      "integration_status": "pending_integration_repository_reserved",
+      "role": "external_prerequisite"
+    },
+    {
+      "id": "chemistry.quantitative.solution-concentration",
+      "domain": "chemistry",
+      "repository": "https://github.com/AZWORXSCIENCE/chemistry",
+      "integration_status": "pending_integration_repository_reserved",
+      "role": "external_prerequisite"
+    },
+    {
+      "id": "statistics.descriptive.summary",
+      "domain": "statistics",
+      "repository": "https://github.com/AZWORXSCIENCE/statistics",
+      "integration_status": "pending_integration_repository_reserved",
+      "role": "external_prerequisite"
+    },
+    {
+      "id": "earth-science.geology.earth-structure",
+      "domain": "earth-science",
+      "repository": "https://github.com/AZWORXSCIENCE/earth-science",
+      "integration_status": "mission07_research_draft_L0_repo_reserved",
+      "role": "mission07_concept",
+      "prerequisites": [
+        "physics.measurement.si-units",
+        "astronomy.planetary.solar-system"
+      ]
+    },
+    {
+      "id": "earth-science.geology.minerals-rocks",
+      "domain": "earth-science",
+      "repository": "https://github.com/AZWORXSCIENCE/earth-science",
+      "integration_status": "mission07_research_draft_L0_repo_reserved",
+      "role": "mission07_concept",
+      "prerequisites": [
+        "earth-science.geology.earth-structure",
+        "chemistry.fundamentals.chemical-bonding"
+      ]
+    },
+    {
+      "id": "earth-science.geology.plate-tectonics",
+      "domain": "earth-science",
+      "repository": "https://github.com/AZWORXSCIENCE/earth-science",
+      "integration_status": "mission07_research_draft_L0_repo_reserved",
+      "role": "mission07_concept",
+      "prerequisites": [
+        "earth-science.geology.earth-structure",
+        "earth-science.geology.minerals-rocks",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    {
+      "id": "earth-science.geology.geologic-processes",
+      "domain": "earth-science",
+      "repository": "https://github.com/AZWORXSCIENCE/earth-science",
+      "integration_status": "mission07_research_draft_L0_repo_reserved",
+      "role": "mission07_concept",
+      "prerequisites": [
+        "earth-science.geology.minerals-rocks",
+        "earth-science.geology.plate-tectonics"
+      ]
+    },
+    {
+      "id": "earth-science.atmosphere.weather-climate",
+      "domain": "earth-science",
+      "repository": "https://github.com/AZWORXSCIENCE/earth-science",
+      "integration_status": "mission07_research_draft_L0_repo_reserved",
+      "role": "mission07_concept",
+      "prerequisites": [
+        "earth-science.geology.earth-structure",
+        "physics.mechanics.energy-conservation",
+        "statistics.descriptive.summary"
+      ]
+    },
+    {
+      "id": "earth-science.hydrology.earth-systems",
+      "domain": "earth-science",
+      "repository": "https://github.com/AZWORXSCIENCE/earth-science",
+      "integration_status": "mission07_research_draft_L0_repo_reserved",
+      "role": "mission07_concept",
+      "prerequisites": [
+        "earth-science.geology.geologic-processes",
+        "earth-science.atmosphere.weather-climate",
+        "chemistry.quantitative.solution-concentration"
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "physics.measurement.si-units", "to": "earth-science.geology.earth-structure"},
+    {"from": "astronomy.planetary.solar-system", "to": "earth-science.geology.earth-structure"},
+    {"from": "earth-science.geology.earth-structure", "to": "earth-science.geology.minerals-rocks"},
+    {"from": "chemistry.fundamentals.chemical-bonding", "to": "earth-science.geology.minerals-rocks"},
+    {"from": "earth-science.geology.earth-structure", "to": "earth-science.geology.plate-tectonics"},
+    {"from": "earth-science.geology.minerals-rocks", "to": "earth-science.geology.plate-tectonics"},
+    {"from": "physics.mechanics.energy-conservation", "to": "earth-science.geology.plate-tectonics"},
+    {"from": "earth-science.geology.minerals-rocks", "to": "earth-science.geology.geologic-processes"},
+    {"from": "earth-science.geology.plate-tectonics", "to": "earth-science.geology.geologic-processes"},
+    {"from": "earth-science.geology.earth-structure", "to": "earth-science.atmosphere.weather-climate"},
+    {"from": "physics.mechanics.energy-conservation", "to": "earth-science.atmosphere.weather-climate"},
+    {"from": "statistics.descriptive.summary", "to": "earth-science.atmosphere.weather-climate"},
+    {"from": "earth-science.geology.geologic-processes", "to": "earth-science.hydrology.earth-systems"},
+    {"from": "earth-science.atmosphere.weather-climate", "to": "earth-science.hydrology.earth-systems"},
+    {"from": "chemistry.quantitative.solution-concentration", "to": "earth-science.hydrology.earth-systems"}
+  ],
+  "future_downstream_disciplines_unimplemented": [
+    "environmental-science",
+    "energy-systems",
+    "planetary-science",
+    "materials-science",
+    "geospatial-science",
+    "scientific-simulation"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "organization": "AZWORXSCIENCE",
+  "mission": "08",
+  "discipline": "aerospace",
+  "schema_version": "1.2.0",
+  "canonical_inventory_source": "https://github.com/AZWORXSCIENCE/science/blob/main/proposals/mission-08-inventory.json",
+  "internal_concepts": [
+    {
+      "id": "aerospace.fundamentals.atmosphere",
+      "directory": "concepts/atmosphere/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "earth-science.atmosphere.weather-climate",
+        "physics.measurement.si-units"
+      ]
+    },
+    {
+      "id": "aerospace.fundamentals.aerodynamics",
+      "directory": "concepts/aerodynamics/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "aerospace.fundamentals.atmosphere",
+        "physics.mechanics.newtons-second-law"
+      ]
+    },
+    {
+      "id": "aerospace.fundamentals.flight-forces",
+      "directory": "concepts/flight-forces/",
+      "level": "beginner",
+      "version": "0.1.0",
+      "prerequisites": [
+        "aerospace.fundamentals.aerodynamics",
+        "math.geometry.vectors-2d"
+      ]
+    },
+    {
+      "id": "aerospace.fundamentals.flight-stability",
+      "directory": "concepts/flight-stability/",
+      "level": "intermediate",
+      "version": "0.1.0",
+      "prerequisites": [
+        "aerospace.fundamentals.flight-forces"
+      ]
+    },
+    {
+      "id": "aerospace.fundamentals.orbital-mechanics",
+      "directory": "concepts/orbital-mechanics/",
+      "level": "intermediate",
+      "version": "0.1.0",
+      "prerequisites": [
+        "astronomy.mechanics.gravitation-orbits",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    {
+      "id": "aerospace.fundamentals.satellite-motion",
+      "directory": "concepts/satellite-motion/",
+      "level": "intermediate",
+      "version": "0.1.0",
+      "prerequisites": [
+        "aerospace.fundamentals.orbital-mechanics"
+      ]
+    }
+  ],
+  "external_prerequisite_references": [
+    "earth-science.atmosphere.weather-climate",
+    "physics.measurement.si-units",
+    "physics.mechanics.newtons-second-law",
+    "math.geometry.vectors-2d",
+    "astronomy.mechanics.gravitation-orbits",
+    "physics.mechanics.energy-conservation"
+  ],
+  "directed_edges": [
+    {"from": "earth-science.atmosphere.weather-climate", "to": "aerospace.fundamentals.atmosphere", "edge_type": "external_prerequisite"},
+    {"from": "physics.measurement.si-units", "to": "aerospace.fundamentals.atmosphere", "edge_type": "external_prerequisite"},
+    {"from": "aerospace.fundamentals.atmosphere", "to": "aerospace.fundamentals.aerodynamics", "edge_type": "internal_prerequisite"},
+    {"from": "physics.mechanics.newtons-second-law", "to": "aerospace.fundamentals.aerodynamics", "edge_type": "external_prerequisite"},
+    {"from": "aerospace.fundamentals.aerodynamics", "to": "aerospace.fundamentals.flight-forces", "edge_type": "internal_prerequisite"},
+    {"from": "math.geometry.vectors-2d", "to": "aerospace.fundamentals.flight-forces", "edge_type": "external_prerequisite"},
+    {"from": "aerospace.fundamentals.flight-forces", "to": "aerospace.fundamentals.flight-stability", "edge_type": "internal_prerequisite"},
+    {"from": "astronomy.mechanics.gravitation-orbits", "to": "aerospace.fundamentals.orbital-mechanics", "edge_type": "external_prerequisite"},
+    {"from": "physics.mechanics.energy-conservation", "to": "aerospace.fundamentals.orbital-mechanics", "edge_type": "external_prerequisite"},
+    {"from": "aerospace.fundamentals.orbital-mechanics", "to": "aerospace.fundamentals.satellite-motion", "edge_type": "internal_prerequisite"}
+  ],
+  "graph_audit": {
+    "duplicate_concept_ids": 0,
+    "duplicate_edges": 0,
+    "missing_known_prerequisite_references": 0,
+    "cycles": 0,
+    "incorrect_directory_mappings": 0,
+    "topological_order_internal": [
+      "aerospace.fundamentals.atmosphere",
+      "aerospace.fundamentals.orbital-mechanics",
+      "aerospace.fundamentals.aerodynamics",
+      "aerospace.fundamentals.satellite-motion",
+      "aerospace.fundamentals.flight-forces",
+      "aerospace.fundamentals.flight-stability"
+    ],
+    "audit_status": "PASS"
+  },
+  "documented_local_background_gaps": [
+    "aerospace.fundamentals.atmosphere introduces exponential decay and ideal-gas scaling locally without adding an unapproved thermodynamics/math prerequisite edge.",
+    "aerospace.fundamentals.aerodynamics explains continuity, streamlines, and Bernoulli energy assumptions locally without adding an unapproved fluid-energy prerequisite edge.",
+    "aerospace.fundamentals.flight-forces introduces right-triangle trigonometric vector resolution (cos/sin) locally.",
+    "aerospace.fundamentals.flight-stability introduces linear scalar recurrence relations and rotational moment equilibrium locally without altering the approved single-edge prerequisite from flight-forces."
+  ]
+}

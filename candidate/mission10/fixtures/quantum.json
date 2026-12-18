@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.2.0",
+  "domain": "quantum",
+  "repository": "https://github.com/AZWORXSCIENCE/quantum",
+  "edge_direction": "prerequisite -> dependent",
+  "concepts": [
+    {
+      "id": "quantum.fundamentals.quantum-states",
+      "directory": "concepts/quantum-states",
+      "version": "0.1.0",
+      "prerequisites": [
+        "chemistry.fundamentals.atomic-structure",
+        "math.probability.discrete-intro"
+      ]
+    },
+    {
+      "id": "quantum.fundamentals.superposition",
+      "directory": "concepts/superposition",
+      "version": "0.1.0",
+      "prerequisites": [
+        "quantum.fundamentals.quantum-states",
+        "math.geometry.vectors-2d"
+      ]
+    },
+    {
+      "id": "quantum.fundamentals.measurement",
+      "directory": "concepts/measurement",
+      "version": "0.1.0",
+      "prerequisites": [
+        "quantum.fundamentals.superposition",
+        "math.probability.discrete-intro"
+      ]
+    },
+    {
+      "id": "quantum.fundamentals.qubits",
+      "directory": "concepts/qubits",
+      "version": "0.1.0",
+      "prerequisites": [
+        "quantum.fundamentals.measurement"
+      ]
+    },
+    {
+      "id": "quantum.fundamentals.quantum-gates",
+      "directory": "concepts/quantum-gates",
+      "version": "0.1.0",
+      "prerequisites": [
+        "quantum.fundamentals.qubits"
+      ]
+    },
+    {
+      "id": "quantum.fundamentals.entanglement",
+      "directory": "concepts/entanglement",
+      "version": "0.1.0",
+      "prerequisites": [
+        "quantum.fundamentals.qubits",
+        "quantum.fundamentals.measurement"
+      ]
+    }
+  ],
+  "external_prerequisites": [
+    {
+      "id": "chemistry.fundamentals.atomic-structure",
+      "domain": "chemistry",
+      "status": "external_approved_reference"
+    },
+    {
+      "id": "math.probability.discrete-intro",
+      "domain": "mathematics",
+      "status": "external_approved_reference"
+    },
+    {
+      "id": "math.geometry.vectors-2d",
+      "domain": "mathematics",
+      "status": "external_approved_reference"
+    }
+  ],
+  "edges": [
+    {
+      "from": "chemistry.fundamentals.atomic-structure",
+      "to": "quantum.fundamentals.quantum-states",
+      "type": "external"
+    },
+    {
+      "from": "math.probability.discrete-intro",
+      "to": "quantum.fundamentals.quantum-states",
+      "type": "external"
+    },
+    {
+      "from": "quantum.fundamentals.quantum-states",
+      "to": "quantum.fundamentals.superposition",
+      "type": "internal"
+    },
+    {
+      "from": "math.geometry.vectors-2d",
+      "to": "quantum.fundamentals.superposition",
+      "type": "external"
+    },
+    {
+      "from": "quantum.fundamentals.superposition",
+      "to": "quantum.fundamentals.measurement",
+      "type": "internal"
+    },
+    {
+      "from": "math.probability.discrete-intro",
+      "to": "quantum.fundamentals.measurement",
+      "type": "external"
+    },
+    {
+      "from": "quantum.fundamentals.measurement",
+      "to": "quantum.fundamentals.qubits",
+      "type": "internal"
+    },
+    {
+      "from": "quantum.fundamentals.qubits",
+      "to": "quantum.fundamentals.quantum-gates",
+      "type": "internal"
+    },
+    {
+      "from": "quantum.fundamentals.qubits",
+      "to": "quantum.fundamentals.entanglement",
+      "type": "internal"
+    },
+    {
+      "from": "quantum.fundamentals.measurement",
+      "to": "quantum.fundamentals.entanglement",
+      "type": "internal"
+    }
+  ],
+  "verification_checks": {
+    "duplicate_concept_ids": "PASS (0 duplicates)",
+    "duplicate_edges": "PASS (0 duplicates)",
+    "missing_known_prerequisites": "PASS (0 missing)",
+    "cycle_detection": "PASS (0 cycles; valid DAG)",
+    "directory_mapping_consistency": "PASS (6/6 exact match)",
+    "topological_order": [
+      "math.probability.discrete-intro",
+      "chemistry.fundamentals.atomic-structure",
+      "math.geometry.vectors-2d",
+      "quantum.fundamentals.quantum-states",
+      "quantum.fundamentals.superposition",
+      "quantum.fundamentals.measurement",
+      "quantum.fundamentals.qubits",
+      "quantum.fundamentals.quantum-gates",
+      "quantum.fundamentals.entanglement"
+    ]
+  },
+  "potential_future_prerequisites_advisory": [
+    {
+      "topic": "Complex Numbers and Polar Form",
+      "status": "not_in_approved_graph_introduced_locally",
+      "suggested_target_concepts": ["quantum.fundamentals.quantum-states", "quantum.fundamentals.superposition"]
+    },
+    {
+      "topic": "Introductory Linear Algebra (Matrices, Inner Products, Eigenvalues, Unitary Operators)",
+      "status": "not_in_approved_graph_introduced_locally",
+      "suggested_target_concepts": ["quantum.fundamentals.measurement", "quantum.fundamentals.quantum-gates"]
+    },
+    {
+      "topic": "Tensor Products and Partial Trace",
+      "status": "not_in_approved_graph_introduced_locally",
+      "suggested_target_concepts": ["quantum.fundamentals.qubits", "quantum.fundamentals.entanglement"]
+    }
+  ]
+}

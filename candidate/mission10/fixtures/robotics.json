@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.2.0",
+  "organization": "AZWORXSCIENCE",
+  "mission": "08 — Applied & Advanced Sciences",
+  "discipline": "robotics",
+  "target_repository": "https://github.com/AZWORXSCIENCE/robotics",
+  "inventory_source": "https://github.com/AZWORXSCIENCE/science/blob/main/proposals/mission-08-inventory.json",
+  "generated_date": "2026-12-17",
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "robotics_concepts": [
+    {"id": "robotics.fundamentals.coordinate-systems", "title": "Coordinate Systems", "version": "0.1.0", "directory": "concepts/coordinate-systems/", "prerequisites": ["math.geometry.vectors-2d", "math.trigonometry.right-triangles"]},
+    {"id": "robotics.fundamentals.kinematics", "title": "Kinematics", "version": "0.1.0", "directory": "concepts/kinematics/", "prerequisites": ["robotics.fundamentals.coordinate-systems", "physics.mechanics.uniform-motion"]},
+    {"id": "robotics.fundamentals.virtual-sensors", "title": "Virtual Sensors", "version": "0.1.0", "directory": "concepts/virtual-sensors/", "prerequisites": ["robotics.fundamentals.coordinate-systems", "physics.measurement.si-units"]},
+    {"id": "robotics.fundamentals.actuators", "title": "Actuators", "version": "0.1.0", "directory": "concepts/actuators/", "prerequisites": ["physics.mechanics.newtons-second-law", "physics.mechanics.energy-conservation"]},
+    {"id": "robotics.fundamentals.feedback-control", "title": "Feedback Control", "version": "0.1.0", "directory": "concepts/feedback-control/", "prerequisites": ["robotics.fundamentals.virtual-sensors", "robotics.fundamentals.actuators", "math.functions.linear-functions"]},
+    {"id": "robotics.fundamentals.virtual-robot-simulation", "title": "Virtual Robot Simulation", "version": "0.1.0", "directory": "concepts/virtual-robot-simulation/", "prerequisites": ["robotics.fundamentals.kinematics", "robotics.fundamentals.feedback-control", "computer-science.algorithms.algorithm-design"]}
+  ],
+  "external_prerequisites": [
+    {"id": "math.geometry.vectors-2d", "domain": "mathematics", "repository": "https://github.com/AZWORXSCIENCE/mathematics", "role": "existing-external-reference"},
+    {"id": "math.trigonometry.right-triangles", "domain": "mathematics", "repository": "https://github.com/AZWORXSCIENCE/mathematics", "role": "existing-external-reference"},
+    {"id": "math.functions.linear-functions", "domain": "mathematics", "repository": "https://github.com/AZWORXSCIENCE/mathematics", "role": "existing-external-reference"},
+    {"id": "physics.measurement.si-units", "domain": "physics", "repository": "https://github.com/AZWORXSCIENCE/physics", "role": "existing-external-reference"},
+    {"id": "physics.mechanics.uniform-motion", "domain": "physics", "repository": "https://github.com/AZWORXSCIENCE/physics", "role": "existing-external-reference"},
+    {"id": "physics.mechanics.newtons-second-law", "domain": "physics", "repository": "https://github.com/AZWORXSCIENCE/physics", "role": "existing-external-reference"},
+    {"id": "physics.mechanics.energy-conservation", "domain": "physics", "repository": "https://github.com/AZWORXSCIENCE/physics", "role": "existing-external-reference"},
+    {"id": "computer-science.algorithms.algorithm-design", "domain": "computer-science", "repository": "https://github.com/AZWORXSCIENCE/computer-science", "role": "existing-external-reference"}
+  ],
+  "edges": [
+    {"from": "math.geometry.vectors-2d", "to": "robotics.fundamentals.coordinate-systems", "type": "cross-disciplinary"},
+    {"from": "math.trigonometry.right-triangles", "to": "robotics.fundamentals.coordinate-systems", "type": "cross-disciplinary"},
+    {"from": "robotics.fundamentals.coordinate-systems", "to": "robotics.fundamentals.kinematics", "type": "intra-domain"},
+    {"from": "physics.mechanics.uniform-motion", "to": "robotics.fundamentals.kinematics", "type": "cross-disciplinary"},
+    {"from": "robotics.fundamentals.coordinate-systems", "to": "robotics.fundamentals.virtual-sensors", "type": "intra-domain"},
+    {"from": "physics.measurement.si-units", "to": "robotics.fundamentals.virtual-sensors", "type": "cross-disciplinary"},
+    {"from": "physics.mechanics.newtons-second-law", "to": "robotics.fundamentals.actuators", "type": "cross-disciplinary"},
+    {"from": "physics.mechanics.energy-conservation", "to": "robotics.fundamentals.actuators", "type": "cross-disciplinary"},
+    {"from": "robotics.fundamentals.virtual-sensors", "to": "robotics.fundamentals.feedback-control", "type": "intra-domain"},
+    {"from": "robotics.fundamentals.actuators", "to": "robotics.fundamentals.feedback-control", "type": "intra-domain"},
+    {"from": "math.functions.linear-functions", "to": "robotics.fundamentals.feedback-control", "type": "cross-disciplinary"},
+    {"from": "robotics.fundamentals.kinematics", "to": "robotics.fundamentals.virtual-robot-simulation", "type": "intra-domain"},
+    {"from": "robotics.fundamentals.feedback-control", "to": "robotics.fundamentals.virtual-robot-simulation", "type": "intra-domain"},
+    {"from": "computer-science.algorithms.algorithm-design", "to": "robotics.fundamentals.virtual-robot-simulation", "type": "cross-disciplinary"}
+  ],
+  "graph_audit": {
+    "internal_node_count": 6,
+    "external_prerequisite_count": 8,
+    "total_node_count": 14,
+    "total_edge_count": 14,
+    "duplicate_concept_ids": 0,
+    "missing_prerequisite_references": 0,
+    "duplicate_edges": 0,
+    "cycles_detected": 0,
+    "directory_mapping_errors": 0,
+    "topological_learning_order_robotics": [
+      "robotics.fundamentals.coordinate-systems",
+      "robotics.fundamentals.actuators",
+      "robotics.fundamentals.kinematics",
+      "robotics.fundamentals.virtual-sensors",
+      "robotics.fundamentals.feedback-control",
+      "robotics.fundamentals.virtual-robot-simulation"
+    ],
+    "status": "PASS"
+  },
+  "documented_prerequisite_gaps_addressed_locally": [
+    "2x2 matrix multiplication, transpose, determinant, and orthogonality are introduced locally inside robotics.fundamentals.coordinate-systems because linear algebra is not a separate Mission 08 prerequisite ID.",
+    "Rectangular and Gaussian error distributions and descriptive statistics are introduced locally inside robotics.fundamentals.virtual-sensors without creating new prerequisite IDs.",
+    "First-order linear discrete-time recurrence relations (difference equations) are introduced locally inside robotics.fundamentals.feedback-control.",
+    "Formal deterministic finite-state machines (5-tuple DFA / DTSS) are introduced locally inside robotics.fundamentals.virtual-robot-simulation."
+  ]
+}

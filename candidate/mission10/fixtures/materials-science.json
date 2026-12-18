@@ -1,0 +1,126 @@
+{
+  "organization": "AZWORXSCIENCE",
+  "mission": "08 — Applied & Advanced Sciences",
+  "domain": "materials-science",
+  "schema_version": "1.2.0",
+  "version": "0.1.0",
+  "edge_direction": "prerequisite_to_dependent",
+  "internal_concepts": [
+    {
+      "id": "materials-science.fundamentals.crystal-structures",
+      "directory": "concepts/crystal-structures/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "chemistry.fundamentals.atomic-structure",
+        "chemistry.fundamentals.chemical-bonding"
+      ]
+    },
+    {
+      "id": "materials-science.fundamentals.material-classification",
+      "directory": "concepts/material-classification/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "materials-science.fundamentals.crystal-structures",
+        "chemistry.fundamentals.chemical-bonding"
+      ]
+    },
+    {
+      "id": "materials-science.fundamentals.elasticity",
+      "directory": "concepts/elasticity/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "materials-science.fundamentals.material-classification",
+        "physics.mechanics.newtons-second-law"
+      ]
+    },
+    {
+      "id": "materials-science.fundamentals.thermal-properties",
+      "directory": "concepts/thermal-properties/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "materials-science.fundamentals.material-classification",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    {
+      "id": "materials-science.fundamentals.electrical-properties",
+      "directory": "concepts/electrical-properties/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "materials-science.fundamentals.material-classification",
+        "chemistry.fundamentals.atomic-structure"
+      ]
+    },
+    {
+      "id": "materials-science.fundamentals.material-selection",
+      "directory": "concepts/material-selection/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "materials-science.fundamentals.elasticity",
+        "materials-science.fundamentals.thermal-properties",
+        "materials-science.fundamentals.electrical-properties"
+      ]
+    }
+  ],
+  "external_prerequisites": [
+    {
+      "id": "chemistry.fundamentals.atomic-structure",
+      "domain": "chemistry",
+      "status": "external_reference_only"
+    },
+    {
+      "id": "chemistry.fundamentals.chemical-bonding",
+      "domain": "chemistry",
+      "status": "external_reference_only"
+    },
+    {
+      "id": "physics.mechanics.newtons-second-law",
+      "domain": "physics",
+      "status": "external_reference_only"
+    },
+    {
+      "id": "physics.mechanics.energy-conservation",
+      "domain": "physics",
+      "status": "external_reference_only"
+    }
+  ],
+  "edges": [
+    {"from": "chemistry.fundamentals.atomic-structure", "to": "materials-science.fundamentals.crystal-structures", "edge_type": "external_to_internal"},
+    {"from": "chemistry.fundamentals.chemical-bonding", "to": "materials-science.fundamentals.crystal-structures", "edge_type": "external_to_internal"},
+    {"from": "materials-science.fundamentals.crystal-structures", "to": "materials-science.fundamentals.material-classification", "edge_type": "internal"},
+    {"from": "chemistry.fundamentals.chemical-bonding", "to": "materials-science.fundamentals.material-classification", "edge_type": "external_to_internal"},
+    {"from": "materials-science.fundamentals.material-classification", "to": "materials-science.fundamentals.elasticity", "edge_type": "internal"},
+    {"from": "physics.mechanics.newtons-second-law", "to": "materials-science.fundamentals.elasticity", "edge_type": "external_to_internal"},
+    {"from": "materials-science.fundamentals.material-classification", "to": "materials-science.fundamentals.thermal-properties", "edge_type": "internal"},
+    {"from": "physics.mechanics.energy-conservation", "to": "materials-science.fundamentals.thermal-properties", "edge_type": "external_to_internal"},
+    {"from": "materials-science.fundamentals.material-classification", "to": "materials-science.fundamentals.electrical-properties", "edge_type": "internal"},
+    {"from": "chemistry.fundamentals.atomic-structure", "to": "materials-science.fundamentals.electrical-properties", "edge_type": "external_to_internal"},
+    {"from": "materials-science.fundamentals.elasticity", "to": "materials-science.fundamentals.material-selection", "edge_type": "internal"},
+    {"from": "materials-science.fundamentals.thermal-properties", "to": "materials-science.fundamentals.material-selection", "edge_type": "internal"},
+    {"from": "materials-science.fundamentals.electrical-properties", "to": "materials-science.fundamentals.material-selection", "edge_type": "internal"}
+  ],
+  "graph_audit": {
+    "duplicate_concept_ids": 0,
+    "duplicate_edges": 0,
+    "missing_known_prerequisites": 0,
+    "cycles_detected": 0,
+    "incorrect_directory_mappings": 0,
+    "audit_status": "PASS_IN_SANDBOX_VERIFICATION",
+    "topological_order": [
+      "chemistry.fundamentals.atomic-structure",
+      "chemistry.fundamentals.chemical-bonding",
+      "physics.mechanics.energy-conservation",
+      "physics.mechanics.newtons-second-law",
+      "materials-science.fundamentals.crystal-structures",
+      "materials-science.fundamentals.material-classification",
+      "materials-science.fundamentals.elasticity",
+      "materials-science.fundamentals.electrical-properties",
+      "materials-science.fundamentals.thermal-properties",
+      "materials-science.fundamentals.material-selection"
+    ]
+  },
+  "documented_prerequisite_gaps_non_modifying": [
+    "Thermodynamics / heat-transfer basics and introductory electromagnetism (fields, Ohm's law, dielectrics) are explained locally inside thermal-properties and electrical-properties without inventing new prerequisite concept IDs.",
+    "Elementary quantum electronic band theory is introduced locally inside electrical-properties without adding a Quantum Science prerequisite edge."
+  ]
+}

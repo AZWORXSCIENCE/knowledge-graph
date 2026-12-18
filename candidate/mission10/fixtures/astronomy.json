@@ -1,0 +1,132 @@
+{
+  "bundle": "AZWORXSCIENCE-Astronomy-Mission07",
+  "schema_compatibility": "1.1.0",
+  "version": "0.1.0",
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "is_acyclic_dag": true,
+  "cycle_check_method": "Kahn topological sort executed in Python 3.11.8 (2026-12-17); 11/11 nodes ordered with 0 cycles.",
+  "preserved_external_prerequisites": [
+    {
+      "id": "math.algebra.linear-equations",
+      "domain": "mathematics",
+      "status": "preserved_external_unmodified",
+      "required_by": ["astronomy.fundamentals.scales-distances"]
+    },
+    {
+      "id": "math.functions.linear-functions",
+      "domain": "mathematics",
+      "status": "preserved_external_unmodified",
+      "required_by": ["astronomy.cosmology.expansion"]
+    },
+    {
+      "id": "physics.measurement.si-units",
+      "domain": "physics",
+      "status": "preserved_external_unmodified",
+      "required_by": ["astronomy.fundamentals.scales-distances"]
+    },
+    {
+      "id": "physics.mechanics.newtons-second-law",
+      "domain": "physics",
+      "status": "preserved_external_unmodified",
+      "required_by": ["astronomy.mechanics.gravitation-orbits"]
+    },
+    {
+      "id": "physics.mechanics.energy-conservation",
+      "domain": "physics",
+      "status": "preserved_external_unmodified",
+      "required_by": ["astronomy.mechanics.gravitation-orbits"]
+    }
+  ],
+  "astronomy_concepts": [
+    {
+      "id": "astronomy.fundamentals.scales-distances",
+      "title": "Astronomical Scales and Distances",
+      "directory": "astronomy/concepts/scales-distances",
+      "prerequisites": [
+        "physics.measurement.si-units",
+        "math.algebra.linear-equations"
+      ],
+      "enables": [
+        "astronomy.mechanics.gravitation-orbits",
+        "astronomy.stellar.stars-evolution"
+      ],
+      "shared_principles": ["SI unit coherence", "small-angle geometry", "inverse-square flux scaling"]
+    },
+    {
+      "id": "astronomy.mechanics.gravitation-orbits",
+      "title": "Gravitation and Orbital Motion",
+      "directory": "astronomy/concepts/gravitation-orbits",
+      "prerequisites": [
+        "astronomy.fundamentals.scales-distances",
+        "physics.mechanics.newtons-second-law",
+        "physics.mechanics.energy-conservation"
+      ],
+      "enables": [
+        "astronomy.planetary.solar-system"
+      ],
+      "shared_principles": ["Newtonian gravitation", "Keplerian two-body dynamics", "angular momentum and energy conservation"]
+    },
+    {
+      "id": "astronomy.planetary.solar-system",
+      "title": "Solar System and Planetary Properties",
+      "directory": "astronomy/concepts/solar-system",
+      "prerequisites": [
+        "astronomy.mechanics.gravitation-orbits"
+      ],
+      "enables": [
+        "astronomy.stellar.stars-evolution"
+      ],
+      "shared_principles": ["planetary bulk density", "surface gravity and escape speed", "radiative energy balance"]
+    },
+    {
+      "id": "astronomy.stellar.stars-evolution",
+      "title": "Stellar Properties and Evolution",
+      "directory": "astronomy/concepts/stars-evolution",
+      "prerequisites": [
+        "astronomy.fundamentals.scales-distances",
+        "astronomy.planetary.solar-system"
+      ],
+      "enables": [
+        "astronomy.extragalactic.galaxies"
+      ],
+      "shared_principles": ["blackbody thermal radiation", "hydrostatic equilibrium", "compact remnant gravitational radii"]
+    },
+    {
+      "id": "astronomy.extragalactic.galaxies",
+      "title": "Galaxies and Large-Scale Structure",
+      "directory": "astronomy/concepts/galaxies",
+      "prerequisites": [
+        "astronomy.stellar.stars-evolution"
+      ],
+      "enables": [
+        "astronomy.cosmology.expansion"
+      ],
+      "shared_principles": ["enclosed dynamical mass", "flat rotation curves", "gravitational lensing and cosmic web"]
+    },
+    {
+      "id": "astronomy.cosmology.expansion",
+      "title": "Cosmology and Cosmic Expansion",
+      "directory": "astronomy/concepts/expansion",
+      "prerequisites": [
+        "astronomy.extragalactic.galaxies",
+        "math.functions.linear-functions"
+      ],
+      "enables": [],
+      "shared_principles": ["FLRW metric expansion", "cosmological redshift and scale factor", "Friedmann energy-density budget"]
+    }
+  ],
+  "recommended_learning_sequence": [
+    "math.algebra.linear-equations",
+    "math.functions.linear-functions",
+    "physics.measurement.si-units",
+    "astronomy.fundamentals.scales-distances",
+    "physics.mechanics.newtons-second-law",
+    "physics.mechanics.energy-conservation",
+    "astronomy.mechanics.gravitation-orbits",
+    "astronomy.planetary.solar-system",
+    "astronomy.stellar.stars-evolution",
+    "astronomy.extragalactic.galaxies",
+    "astronomy.cosmology.expansion"
+  ]
+}

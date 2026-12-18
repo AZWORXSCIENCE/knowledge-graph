@@ -1,0 +1,142 @@
+{
+  "domain": "artificial-intelligence",
+  "mission": "08",
+  "schema_version": "1.2.0",
+  "canonical_inventory_reference": "https://github.com/AZWORXSCIENCE/science/blob/main/proposals/mission-08-inventory.json",
+  "internal_concepts": [
+    {
+      "id": "artificial-intelligence.fundamentals.machine-learning",
+      "slug": "machine-learning",
+      "directory": "concepts/machine-learning/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "statistics.modeling.correlation-regression",
+        "computer-science.algorithms.algorithm-design"
+      ]
+    },
+    {
+      "id": "artificial-intelligence.fundamentals.supervised-learning",
+      "slug": "supervised-learning",
+      "directory": "concepts/supervised-learning/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.machine-learning",
+        "statistics.modeling.correlation-regression"
+      ]
+    },
+    {
+      "id": "artificial-intelligence.fundamentals.unsupervised-learning",
+      "slug": "unsupervised-learning",
+      "directory": "concepts/unsupervised-learning/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.machine-learning",
+        "math.geometry.vectors-2d",
+        "statistics.descriptive.summary"
+      ]
+    },
+    {
+      "id": "artificial-intelligence.fundamentals.loss-functions",
+      "slug": "loss-functions",
+      "directory": "concepts/loss-functions/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.supervised-learning",
+        "math.calculus.derivative-intro"
+      ]
+    },
+    {
+      "id": "artificial-intelligence.fundamentals.neural-networks",
+      "slug": "neural-networks",
+      "directory": "concepts/neural-networks/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.loss-functions",
+        "math.geometry.vectors-2d",
+        "math.calculus.derivative-intro"
+      ]
+    },
+    {
+      "id": "artificial-intelligence.fundamentals.model-evaluation",
+      "slug": "model-evaluation",
+      "directory": "concepts/model-evaluation/",
+      "version": "0.1.0",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.supervised-learning",
+        "artificial-intelligence.fundamentals.loss-functions",
+        "statistics.probability.distributions"
+      ]
+    }
+  ],
+  "external_prerequisite_references": [
+    "computer-science.algorithms.algorithm-design",
+    "math.calculus.derivative-intro",
+    "math.geometry.vectors-2d",
+    "statistics.descriptive.summary",
+    "statistics.modeling.correlation-regression",
+    "statistics.probability.distributions"
+  ],
+  "directed_edges": [
+    {"from": "statistics.modeling.correlation-regression", "to": "artificial-intelligence.fundamentals.machine-learning", "type": "external"},
+    {"from": "computer-science.algorithms.algorithm-design", "to": "artificial-intelligence.fundamentals.machine-learning", "type": "external"},
+    {"from": "artificial-intelligence.fundamentals.machine-learning", "to": "artificial-intelligence.fundamentals.supervised-learning", "type": "internal"},
+    {"from": "statistics.modeling.correlation-regression", "to": "artificial-intelligence.fundamentals.supervised-learning", "type": "external"},
+    {"from": "artificial-intelligence.fundamentals.machine-learning", "to": "artificial-intelligence.fundamentals.unsupervised-learning", "type": "internal"},
+    {"from": "math.geometry.vectors-2d", "to": "artificial-intelligence.fundamentals.unsupervised-learning", "type": "external"},
+    {"from": "statistics.descriptive.summary", "to": "artificial-intelligence.fundamentals.unsupervised-learning", "type": "external"},
+    {"from": "artificial-intelligence.fundamentals.supervised-learning", "to": "artificial-intelligence.fundamentals.loss-functions", "type": "internal"},
+    {"from": "math.calculus.derivative-intro", "to": "artificial-intelligence.fundamentals.loss-functions", "type": "external"},
+    {"from": "artificial-intelligence.fundamentals.loss-functions", "to": "artificial-intelligence.fundamentals.neural-networks", "type": "internal"},
+    {"from": "math.geometry.vectors-2d", "to": "artificial-intelligence.fundamentals.neural-networks", "type": "external"},
+    {"from": "math.calculus.derivative-intro", "to": "artificial-intelligence.fundamentals.neural-networks", "type": "external"},
+    {"from": "artificial-intelligence.fundamentals.supervised-learning", "to": "artificial-intelligence.fundamentals.model-evaluation", "type": "internal"},
+    {"from": "artificial-intelligence.fundamentals.loss-functions", "to": "artificial-intelligence.fundamentals.model-evaluation", "type": "internal"},
+    {"from": "statistics.probability.distributions", "to": "artificial-intelligence.fundamentals.model-evaluation", "type": "external"}
+  ],
+  "graph_audit": {
+    "status": "PASS_IN_PRE_EXPORT_SANDBOX",
+    "internal_node_count": 6,
+    "external_prerequisite_count": 6,
+    "total_directed_edges": 15,
+    "duplicate_ids": 0,
+    "unresolved_internal_references": 0,
+    "cycles": 0,
+    "topological_order_internal": [
+      "artificial-intelligence.fundamentals.machine-learning",
+      "artificial-intelligence.fundamentals.supervised-learning",
+      "artificial-intelligence.fundamentals.unsupervised-learning",
+      "artificial-intelligence.fundamentals.loss-functions",
+      "artificial-intelligence.fundamentals.neural-networks",
+      "artificial-intelligence.fundamentals.model-evaluation"
+    ]
+  },
+  "prerequisite_gap_recommendations_non_binding": [
+    {
+      "gap": "Elementary matrix algebra (matrix multiplication, transpose, inverse, rank, and 2x2 symmetric eigendecomposition)",
+      "affected_concepts": [
+        "artificial-intelligence.fundamentals.supervised-learning",
+        "artificial-intelligence.fundamentals.unsupervised-learning",
+        "artificial-intelligence.fundamentals.neural-networks"
+      ],
+      "current_mitigation": "Explained locally as self-contained supporting background per Mission 08 scope rules; canonical prerequisites left unmodified."
+    },
+    {
+      "gap": "Multivariable calculus (partial derivatives, gradients, and multivariable chain rule)",
+      "affected_concepts": [
+        "artificial-intelligence.fundamentals.supervised-learning",
+        "artificial-intelligence.fundamentals.loss-functions",
+        "artificial-intelligence.fundamentals.neural-networks"
+      ],
+      "current_mitigation": "Explained locally atop math.calculus.derivative-intro; future Mathematics repository concepts recommended."
+    },
+    {
+      "gap": "Elementary probability expectations and Bernoulli/logarithm foundations prior to model-evaluation",
+      "affected_concepts": [
+        "artificial-intelligence.fundamentals.machine-learning",
+        "artificial-intelligence.fundamentals.supervised-learning",
+        "artificial-intelligence.fundamentals.loss-functions"
+      ],
+      "current_mitigation": "Expectation, variance, conditional probability, and natural logarithms introduced locally; statistics.probability.distributions remains attached solely to model-evaluation per canonical graph."
+    }
+  ]
+}

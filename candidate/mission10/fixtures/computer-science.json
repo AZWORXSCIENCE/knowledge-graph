@@ -1,0 +1,134 @@
+{
+  "schema_note": "Mission 07 Computer Science Concept Dependency Graph (read-only research specification; does not activate knowledge-graph repository)",
+  "version": "0.1.0",
+  "license": "NOASSERTION",
+  "acyclic_verified": true,
+  "verification_method": "Kahn topological sort executed in Python 3.11.8 sandbox (8 nodes, 10 directed prerequisite edges, 0 cycles, 0 self-loops)",
+  "external_prerequisites_preserved": [
+    {
+      "id": "math.algebra.linear-equations",
+      "domain": "mathematics",
+      "repository": "https://github.com/AZWORXSCIENCE/mathematics",
+      "modified_by_mission_07": false
+    },
+    {
+      "id": "math.functions.linear-functions",
+      "domain": "mathematics",
+      "repository": "https://github.com/AZWORXSCIENCE/mathematics",
+      "modified_by_mission_07": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "math.algebra.linear-equations",
+      "domain": "mathematics",
+      "external": true,
+      "prerequisites": []
+    },
+    {
+      "id": "math.functions.linear-functions",
+      "domain": "mathematics",
+      "external": true,
+      "prerequisites": [
+        "math.algebra.linear-equations"
+      ]
+    },
+    {
+      "id": "computer-science.fundamentals.representation",
+      "domain": "computer-science",
+      "external": false,
+      "path": "computer-science/concepts/representation",
+      "prerequisites": [
+        "math.algebra.linear-equations"
+      ]
+    },
+    {
+      "id": "computer-science.algorithms.algorithm-design",
+      "domain": "computer-science",
+      "external": false,
+      "path": "computer-science/concepts/algorithm-design",
+      "prerequisites": [
+        "computer-science.fundamentals.representation"
+      ]
+    },
+    {
+      "id": "computer-science.algorithms.complexity",
+      "domain": "computer-science",
+      "external": false,
+      "path": "computer-science/concepts/complexity",
+      "prerequisites": [
+        "computer-science.algorithms.algorithm-design",
+        "math.functions.linear-functions"
+      ]
+    },
+    {
+      "id": "computer-science.data-structures.linear",
+      "domain": "computer-science",
+      "external": false,
+      "path": "computer-science/concepts/linear",
+      "prerequisites": [
+        "computer-science.algorithms.algorithm-design",
+        "computer-science.algorithms.complexity"
+      ]
+    },
+    {
+      "id": "computer-science.data-structures.trees-graphs",
+      "domain": "computer-science",
+      "external": false,
+      "path": "computer-science/concepts/trees-graphs",
+      "prerequisites": [
+        "computer-science.data-structures.linear"
+      ]
+    },
+    {
+      "id": "computer-science.algorithms.search-sort",
+      "domain": "computer-science",
+      "external": false,
+      "path": "computer-science/concepts/search-sort",
+      "prerequisites": [
+        "computer-science.data-structures.linear",
+        "computer-science.algorithms.complexity"
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "math.algebra.linear-equations", "to": "math.functions.linear-functions", "type": "prerequisite"},
+    {"from": "math.algebra.linear-equations", "to": "computer-science.fundamentals.representation", "type": "prerequisite"},
+    {"from": "computer-science.fundamentals.representation", "to": "computer-science.algorithms.algorithm-design", "type": "prerequisite"},
+    {"from": "computer-science.algorithms.algorithm-design", "to": "computer-science.algorithms.complexity", "type": "prerequisite"},
+    {"from": "math.functions.linear-functions", "to": "computer-science.algorithms.complexity", "type": "prerequisite"},
+    {"from": "computer-science.algorithms.algorithm-design", "to": "computer-science.data-structures.linear", "type": "prerequisite"},
+    {"from": "computer-science.algorithms.complexity", "to": "computer-science.data-structures.linear", "type": "prerequisite"},
+    {"from": "computer-science.data-structures.linear", "to": "computer-science.data-structures.trees-graphs", "type": "prerequisite"},
+    {"from": "computer-science.data-structures.linear", "to": "computer-science.algorithms.search-sort", "type": "prerequisite"},
+    {"from": "computer-science.algorithms.complexity", "to": "computer-science.algorithms.search-sort", "type": "prerequisite"}
+  ],
+  "recommended_learning_sequence": [
+    "math.algebra.linear-equations",
+    "math.functions.linear-functions",
+    "computer-science.fundamentals.representation",
+    "computer-science.algorithms.algorithm-design",
+    "computer-science.algorithms.complexity",
+    "computer-science.data-structures.linear",
+    "computer-science.data-structures.trees-graphs",
+    "computer-science.algorithms.search-sort"
+  ],
+  "canonical_kahn_topological_order": [
+    "math.algebra.linear-equations",
+    "computer-science.fundamentals.representation",
+    "math.functions.linear-functions",
+    "computer-science.algorithms.algorithm-design",
+    "computer-science.algorithms.complexity",
+    "computer-science.data-structures.linear",
+    "computer-science.algorithms.search-sort",
+    "computer-science.data-structures.trees-graphs"
+  ],
+  "planned_downstream_divisions_out_of_scope": [
+    "artificial-intelligence",
+    "computational-science",
+    "simulation",
+    "software-engineering",
+    "data-science",
+    "machine-learning"
+  ]
+}

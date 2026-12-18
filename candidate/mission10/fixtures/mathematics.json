@@ -1,0 +1,54 @@
+{
+  "scope": "mathematics",
+  "nodes": [
+    {
+      "id": "math.algebra.linear-equations",
+      "version": "0.1.0",
+      "path": "concepts/linear-equations/concept.json",
+      "prerequisites": []
+    },
+    {
+      "id": "math.functions.linear-functions",
+      "version": "0.1.0",
+      "path": "concepts/linear-functions/concept.json",
+      "prerequisites": [
+        "math.algebra.linear-equations"
+      ]
+    },
+    {
+      "id": "math.geometry.vectors-2d",
+      "version": "0.1.0",
+      "path": "concepts/vectors-2d/concept.json",
+      "prerequisites": [
+        "math.algebra.linear-equations"
+      ]
+    },
+    {
+      "id": "math.trigonometry.right-triangles",
+      "version": "0.1.0",
+      "path": "concepts/right-triangles/concept.json",
+      "prerequisites": [
+        "math.algebra.linear-equations",
+        "math.functions.linear-functions"
+      ]
+    },
+    {
+      "id": "math.calculus.derivative-intro",
+      "version": "0.1.0",
+      "path": "concepts/derivative-intro/concept.json",
+      "prerequisites": [
+        "math.algebra.linear-equations",
+        "math.functions.linear-functions",
+        "math.trigonometry.right-triangles"
+      ]
+    },
+    {
+      "id": "math.probability.discrete-intro",
+      "version": "0.1.0",
+      "path": "concepts/discrete-intro/concept.json",
+      "prerequisites": [
+        "math.algebra.linear-equations"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "project": "AZWORXSCIENCE",
+  "mission": "Mission 07 — Biology",
+  "is_acyclic": true,
+  "node_count": 10,
+  "edge_count": 11,
+  "recommended_biology_sequence": [
+    "biology.cell.cell-structure",
+    "biology.cell.membrane-transport",
+    "biology.metabolism.biomolecules-energy",
+    "biology.genetics.dna-gene-expression",
+    "biology.genetics.inheritance",
+    "biology.evolution.natural-selection"
+  ],
+  "pending_external_prerequisites": [
+    {
+      "id": "chemistry.fundamentals.chemical-bonding",
+      "status": "pending_chemistry_integration"
+    },
+    {
+      "id": "chemistry.quantitative.solution-concentration",
+      "status": "pending_chemistry_integration"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "chemistry.fundamentals.chemical-bonding",
+      "domain": "chemistry",
+      "status": "external_pending_integration"
+    },
+    {
+      "id": "chemistry.quantitative.solution-concentration",
+      "domain": "chemistry",
+      "status": "external_pending_integration"
+    },
+    {
+      "id": "physics.mechanics.energy-conservation",
+      "domain": "physics",
+      "status": "external_existing_domain"
+    },
+    {
+      "id": "math.probability.discrete-intro",
+      "domain": "mathematics",
+      "status": "external_existing_domain"
+    },
+    {
+      "id": "biology.cell.cell-structure",
+      "domain": "biology",
+      "status": "mission07_L0_draft"
+    },
+    {
+      "id": "biology.cell.membrane-transport",
+      "domain": "biology",
+      "status": "mission07_L0_draft"
+    },
+    {
+      "id": "biology.metabolism.biomolecules-energy",
+      "domain": "biology",
+      "status": "mission07_L0_draft"
+    },
+    {
+      "id": "biology.genetics.dna-gene-expression",
+      "domain": "biology",
+      "status": "mission07_L0_draft"
+    },
+    {
+      "id": "biology.genetics.inheritance",
+      "domain": "biology",
+      "status": "mission07_L0_draft"
+    },
+    {
+      "id": "biology.evolution.natural-selection",
+      "domain": "biology",
+      "status": "mission07_L0_draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "chemistry.fundamentals.chemical-bonding",
+      "to": "biology.cell.cell-structure"
+    },
+    {
+      "from": "biology.cell.cell-structure",
+      "to": "biology.cell.membrane-transport"
+    },
+    {
+      "from": "chemistry.quantitative.solution-concentration",
+      "to": "biology.cell.membrane-transport"
+    },
+    {
+      "from": "biology.cell.cell-structure",
+      "to": "biology.metabolism.biomolecules-energy"
+    },
+    {
+      "from": "chemistry.fundamentals.chemical-bonding",
+      "to": "biology.metabolism.biomolecules-energy"
+    },
+    {
+      "from": "physics.mechanics.energy-conservation",
+      "to": "biology.metabolism.biomolecules-energy"
+    },
+    {
+      "from": "biology.cell.cell-structure",
+      "to": "biology.genetics.dna-gene-expression"
+    },
+    {
+      "from": "biology.metabolism.biomolecules-energy",
+      "to": "biology.genetics.dna-gene-expression"
+    },
+    {
+      "from": "biology.genetics.dna-gene-expression",
+      "to": "biology.genetics.inheritance"
+    },
+    {
+      "from": "math.probability.discrete-intro",
+      "to": "biology.genetics.inheritance"
+    },
+    {
+      "from": "biology.genetics.inheritance",
+      "to": "biology.evolution.natural-selection"
+    }
+  ],
+  "verified_topological_order": [
+    "chemistry.fundamentals.chemical-bonding",
+    "chemistry.quantitative.solution-concentration",
+    "math.probability.discrete-intro",
+    "physics.mechanics.energy-conservation",
+    "biology.cell.cell-structure",
+    "biology.cell.membrane-transport",
+    "biology.metabolism.biomolecules-energy",
+    "biology.genetics.dna-gene-expression",
+    "biology.genetics.inheritance",
+    "biology.evolution.natural-selection"
+  ]
+}
